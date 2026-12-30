@@ -1,0 +1,17 @@
+* Two-pole op-amp for the TIA experiment: Aol = 100 dB, GBW = 1 MHz, second pole at 2 MHz
+* (real op-amps have more poles above the dominant one, and those set the stability of a TIA)
+* Output clipped at +-4.8 V (assumes +-5 V supplies). Pin order of the OpAmps/opamp symbol: 1 = (-), 2 = (+), 3 = output
+.subckt OA2 inn inp out params: Aol=100k GBW=10Meg
+G1 0 x inp inn 1m
+Rx x 0 1e8
+Cx x 0 159p
+D1 x hi DI
+Vhi hi 0 4.8
+D2 lo x DI
+Vlo lo 0 -4.8
+E1 y 0 x 0 1
+R2 y z 1k
+C2 z 0 79.6p
+E2 out 0 z 0 1
+.model DI D(Ron=1 Roff=1G Vfwd=0)
+.ends
